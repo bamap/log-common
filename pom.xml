@@ -5,7 +5,7 @@
 
     <groupId>ir.bamap.blu</groupId>
     <artifactId>log-common</artifactId>
-    <version>1.2.1</version>
+    <version>1.2.2</version>
 
     <name>log-common</name>
     <description>
@@ -55,7 +55,7 @@
         <bamap-exception.version>1.1.1</bamap-exception.version>
         <bamap-util.version>1.1.1</bamap-util.version>
         <bamap-log-annotation.version>1.4.0</bamap-log-annotation.version>
-        <bamap-execution-context-info.version>1.1.0</bamap-execution-context-info.version>
+        <bamap-execution-context-info.version>1.1.1</bamap-execution-context-info.version>
 
         <!-- plugins -->
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>

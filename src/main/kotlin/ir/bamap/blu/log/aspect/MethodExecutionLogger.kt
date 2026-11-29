@@ -69,7 +69,7 @@ open class MethodExecutionLogger(
         val arguments = argumentsFormatter.formatArguments(argumentsMap, logConfig.maskArgs, logConfig.ignoreArgs)
 
         val requestInfo = executionContextInfoService.getInfo()
-        val executionContext = LogUtil.getExecutionContextLogArguments(requestInfo)
+        val executionContext = requestInfo.getLogArguments()
 
         return MethodCallInfoModel(
             signature.declaringTypeName,

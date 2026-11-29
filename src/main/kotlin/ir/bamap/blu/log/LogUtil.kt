@@ -10,19 +10,6 @@ import java.io.StringWriter
 class LogUtil {
     companion object {
         @JvmStatic
-        fun getExecutionContextLogArguments(info: ExecutionContextInfo): Map<String, Any> {
-            if (info is RequestInfo)
-                return mapOf(
-                    "id" to info.id,
-                    "uri" to info.uri,
-                    "method" to info.method,
-                    "currentUser" to info.currentUsername
-                )
-
-            return mapOf("id" to info.id, "context" to "schedule")
-        }
-
-        @JvmStatic
         fun getStackTrace(throwable: Throwable?): String {
             if (throwable == null) {
                 return ""

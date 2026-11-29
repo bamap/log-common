@@ -9,7 +9,9 @@ import tools.jackson.databind.node.ArrayNode
 import tools.jackson.databind.node.ObjectNode
 
 open class JsonMethodArgumentsFormatter(
-    protected open val objectMapper: ObjectMapper = ObjectMapper()
+    protected open val objectMapper: ObjectMapper = ObjectMapper(),
+    protected open val globalMaskFields: Set<String> = emptySet(),
+    protected open val globalIgnoreFields: Set<String> = emptySet()
 ) : MethodArgumentsFormatter {
 
     private val logger = LoggerFactory.getLogger(JsonMethodArgumentsFormatter::class.java)
@@ -20,15 +22,18 @@ open class JsonMethodArgumentsFormatter(
         ignoreArgs: Array<String>
     ): Map<String, Any?> {
 
+        val finalMaskFields = globalMaskFields + maskArgs
+        val finalIgnoreFields = globalIgnoreFields + ignoreArgs
+
         return try {
             val summarizedArguments = arguments
-                .filter { !ignoreArgs.contains(it.key) }
+                .filter { !finalIgnoreFields.contains(it.key) }
                 .mapValues {
-                    if (maskArgs.contains(it.key)) "*****" else formatValue(it.value)
+                    if (finalMaskFields.contains(it.key)) "*****" else formatValue(it.value)
                 }
 
             val jsonNode = objectMapper.valueToTree<JsonNode>(summarizedArguments)
-            sanitize(jsonNode, maskArgs.toSet(), ignoreArgs.toSet())
+            sanitize(jsonNode, finalMaskFields, finalIgnoreFields)
 
             return objectMapper.convertValue(jsonNode, Map::class.java) as Map<String, Any?>
         } catch (exception: JacksonException) {
