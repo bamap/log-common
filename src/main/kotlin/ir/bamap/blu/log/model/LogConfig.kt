@@ -6,6 +6,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 data class LogConfig(
     val logLevel: LogLevel = LogLevel.INFO,
+    val methodName: String = "",
     val slowThresholdMs: Int,
     val maskArgs: Array<String> = emptyArray(),
     val ignoreArgs: Array<String> = emptyArray(),

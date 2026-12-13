@@ -21,8 +21,8 @@ open class MethodExecutionLogger(
     protected val executionContextInfoService: ExecutionContextInfoService,
     protected val argumentsFormatter: MethodArgumentsFormatter = JsonMethodArgumentsFormatter(),
     protected val startCallMethodMessage: String = "Calling method",
-    protected val successfulCallMethodMessage: String = "Successful call method",
-    protected val failedCallMethodMessage: String = "Exception occurred in method call"
+    protected val successfulCallMethodMessage: String = "Successful called method",
+    protected val failedCallMethodMessage: String = "Exception occurred in method"
 ) {
 
     protected val loggerMap: MutableMap<String, Logger> = ConcurrentHashMap()
@@ -106,7 +106,8 @@ open class MethodExecutionLogger(
             "method" to methodInfo.getMethodSignatureMap()
         )
 
-        log(methodInfo.cls, startCallMethodMessage, arguments, logConfig.logLevel)
+        val message = startCallMethodMessage + " ${logConfig.methodName}"
+        log(methodInfo.cls, message, arguments, logConfig.logLevel)
     }
 
     protected open fun logMethodExecutionCompleted(methodInfo: MethodCallInfoModel, logConfig: LogConfig) {
@@ -116,7 +117,8 @@ open class MethodExecutionLogger(
             "method" to methodInfo.getFullMethodSignatureMap(),
         )
 
-        log(methodInfo.cls, successfulCallMethodMessage, arguments, logConfig.logLevel)
+        val message = successfulCallMethodMessage + " ${logConfig.methodName}"
+        log(methodInfo.cls, message, arguments, logConfig.logLevel)
     }
 
     protected open fun logMethodExecutionException(
@@ -135,6 +137,7 @@ open class MethodExecutionLogger(
             "stackTrace" to LogUtil.getStackTrace(throwable).take(2000)
         )
 
+        val message = failedCallMethodMessage + " ${logConfig.methodName}"
         logger.errorByParam(failedCallMethodMessage, logArguments)
     }
 

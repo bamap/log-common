@@ -10,17 +10,25 @@ import ir.bamap.blu.log.enums.LogLevel
 import ir.bamap.blu.log.model.LogConfig
 import org.aspectj.lang.annotation.Around
 import org.aspectj.lang.annotation.Aspect
+import org.springframework.web.bind.annotation.RequestMethod
 
 @Aspect
 class MethodExecutionLoggerAspect(
     requestInfoService: ExecutionContextInfoService,
     argumentsFormatter: MethodArgumentsFormatter = JsonMethodArgumentsFormatter()
-) : MethodExecutionLogger(requestInfoService, argumentsFormatter) {
+) : MethodExecutionLogger(
+    requestInfoService, argumentsFormatter,
+    "Calling method",
+    "Successful called method",
+    "Exception occurred in method"
+) {
 
     @Around("@annotation(annotation)")
     fun logExecutionAround(joinPoint: ProceedingJoinPoint, annotation: LogExecution): Any? {
+        val methodName = annotation.name.takeIf { it.isNotBlank() } ?: joinPoint.signature.name
+
         val logConfig = LogConfig(
-            annotation.level, annotation.slowThresholdMs,
+            annotation.level, methodName, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
         )
@@ -29,8 +37,9 @@ class MethodExecutionLoggerAspect(
 
     @Around("@annotation(annotation)")
     fun debugExecutionAround(joinPoint: ProceedingJoinPoint, annotation: DebugExecution): Any? {
+        val methodName = annotation.name.takeIf { it.isNotBlank() } ?: joinPoint.signature.name
         val logConfig = LogConfig(
-            LogLevel.DEBUG, annotation.slowThresholdMs,
+            LogLevel.DEBUG, methodName, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
         )
