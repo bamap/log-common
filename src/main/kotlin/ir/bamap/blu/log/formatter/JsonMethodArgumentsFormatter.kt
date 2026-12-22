@@ -57,15 +57,17 @@ open class JsonMethodArgumentsFormatter(
     }
 
     protected fun sanitize(node: JsonNode, maskFields: Set<String>, ignoreFields: Set<String>) {
+        val maskAll = "*" in maskFields || "all" in maskFields
+        val ignoreAll = "*" in ignoreFields || "all" in ignoreFields
 
         when (node) {
             is ObjectNode -> {
                 val fields = node.propertyNames().toList()
 
                 fields.forEach { field ->
-                    when (field) {
-                        in ignoreFields -> node.remove(field)
-                        in maskFields -> node.put(field, "*****")
+                    when {
+                        ignoreAll || field in ignoreFields -> node.remove(field)
+                        maskAll || field in maskFields -> node.put(field, "*****")
                         else -> sanitize(node.get(field), maskFields, ignoreFields)
                     }
                 }

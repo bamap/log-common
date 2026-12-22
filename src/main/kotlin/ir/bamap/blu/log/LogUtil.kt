@@ -1,7 +1,5 @@
 package ir.bamap.blu.log
 
-import ir.bamap.blu.info.execution.model.ExecutionContextInfo
-import ir.bamap.blu.info.execution.model.RequestInfo
 import org.slf4j.Logger
 import org.slf4j.spi.LoggingEventBuilder
 import java.io.PrintWriter

@@ -24,7 +24,7 @@ open class ExceptionHandlerService(
     protected val infoService: ExecutionContextInfoService
 ) {
 
-    protected val messageResolver = _root_ide_package_.ir.bamap.blu.log.MessageResolver(messageSource)
+    protected val messageResolver = MessageResolver(messageSource)
     protected val resolvers: MutableList<ir.bamap.blu.log.resolver.ProblemDetailResolver> = mutableListOf()
     protected val logger: Logger = LoggerFactory.getLogger(this.javaClass)
 
@@ -67,7 +67,7 @@ open class ExceptionHandlerService(
         val arguments: MutableMap<String, Any?> = mutableMapOf(
             "context" to infoService.getInfo().getLogArguments(),
             "error" to throwable.message,
-            "stackTrace" to _root_ide_package_.ir.bamap.blu.log.LogUtil.Companion.getStackTrace(throwable).replace("\n", "").take(3000)
+            "stackTrace" to LogUtil.getStackTrace(throwable).replace("\n", "").take(3000)
         )
 
         try {
