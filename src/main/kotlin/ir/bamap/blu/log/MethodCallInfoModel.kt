@@ -1,7 +1,9 @@
 package ir.bamap.blu.log
 
 data class MethodCallInfoModel(
+    val clsName: String = "",
     val cls: String = "",
+
     val name: String = "",
     val arguments: Map<String, Any?> = emptyMap(),
     val executionContext: Map<String, Any?> = emptyMap(),
@@ -11,7 +13,7 @@ data class MethodCallInfoModel(
 
     fun getMethodSignatureMap(): Map<String, Any> {
         return mapOf(
-            "class" to cls,
+            "class" to clsName,
             "name" to name,
             "arguments" to arguments
         )

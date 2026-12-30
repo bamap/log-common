@@ -70,6 +70,7 @@ open class MethodExecutionLogger(
 
         return MethodCallInfoModel(
             signature.declaringType?.simpleName ?: signature.declaringTypeName,
+            signature.declaringTypeName,
             signature.name,
             arguments,
             executionContext
@@ -84,7 +85,7 @@ open class MethodExecutionLogger(
         if (duration < logConfig.slowThresholdMs)
             return
 
-        val logger = getLoggerByJoinPoint(methodInfo.cls)
+        val logger = getLoggerByJoinPoint(methodInfo.clsName)
         val arguments = mapOf(
             LOG_GROUP_ID to logConfig.groupId,
             "duration" to duration,
