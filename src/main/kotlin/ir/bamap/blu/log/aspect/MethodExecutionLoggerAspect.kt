@@ -16,19 +16,13 @@ import org.springframework.web.bind.annotation.RequestMethod
 class MethodExecutionLoggerAspect(
     requestInfoService: ExecutionContextInfoService,
     argumentsFormatter: MethodArgumentsFormatter = JsonMethodArgumentsFormatter()
-) : MethodExecutionLogger(
-    requestInfoService, argumentsFormatter,
-    "Calling method",
-    "Successful called method",
-    "Exception occurred in method"
-) {
+) : MethodExecutionLogger(requestInfoService, argumentsFormatter) {
 
     @Around("@annotation(annotation)")
     fun logExecutionAround(joinPoint: ProceedingJoinPoint, annotation: LogExecution): Any? {
-        val methodName = annotation.name.takeIf { it.isNotBlank() } ?: joinPoint.signature.name
 
         val logConfig = LogConfig(
-            annotation.level, methodName, annotation.slowThresholdMs,
+            annotation.level, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
         )
@@ -37,9 +31,8 @@ class MethodExecutionLoggerAspect(
 
     @Around("@annotation(annotation)")
     fun debugExecutionAround(joinPoint: ProceedingJoinPoint, annotation: DebugExecution): Any? {
-        val methodName = annotation.name.takeIf { it.isNotBlank() } ?: joinPoint.signature.name
         val logConfig = LogConfig(
-            LogLevel.DEBUG, methodName, annotation.slowThresholdMs,
+            LogLevel.DEBUG, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
         )
