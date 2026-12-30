@@ -20,9 +20,9 @@ import java.util.concurrent.ConcurrentHashMap
 open class MethodExecutionLogger(
     protected val executionContextInfoService: ExecutionContextInfoService,
     protected val argumentsFormatter: MethodArgumentsFormatter = JsonMethodArgumentsFormatter(),
-    protected val startCallMethodMessage: String = "Calling method",
-    protected val successfulCallMethodMessage: String = "Successful called method",
-    protected val failedCallMethodMessage: String = "Exception occurred in method"
+    protected val startCallMethodMessage: String = "⚙️ ⏳ Method execution started",
+    protected val successfulCallMethodMessage: String = "⚙️ ✅ Method execution succeeded",
+    protected val failedCallMethodMessage: String = "⚙️ ❌ Method execution failed"
 ) {
 
     protected val loggerMap: MutableMap<String, Logger> = ConcurrentHashMap()
@@ -72,7 +72,7 @@ open class MethodExecutionLogger(
         val executionContext = requestInfo.getLogArguments()
 
         return MethodCallInfoModel(
-            signature.declaringTypeName,
+            signature.declaringType?.simpleName ?: signature.declaringTypeName,
             signature.name,
             arguments,
             executionContext

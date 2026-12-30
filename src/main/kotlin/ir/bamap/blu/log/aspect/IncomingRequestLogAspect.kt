@@ -12,14 +12,14 @@ import org.springframework.web.bind.annotation.RequestMethod
 import kotlin.collections.contentToString
 
 @Aspect
-class LogReceivedRequestAspect(
+class IncomingRequestLogAspect(
     requestInfoService: ExecutionContextInfoService,
     argumentsFormatter: MethodArgumentsFormatter = JsonMethodArgumentsFormatter()
 ) : MethodExecutionLogger(
     requestInfoService, argumentsFormatter,
-    "Received a request",
-    "Request handle successfully",
-    "Request failed"
+    "⬇️ ⏳ Incoming request received",
+    "⬇️ ✅ Incoming request succeeded",
+    "⬇️ ❌ Incoming request failed"
 ) {
 
     @Around("@annotation(annotation)")
