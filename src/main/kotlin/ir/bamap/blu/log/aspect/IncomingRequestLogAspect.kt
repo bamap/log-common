@@ -24,7 +24,7 @@ open class IncomingRequestLogAspect(
     fun getMappingLogAround(joinPoint: ProceedingJoinPoint, annotation: LoggableGetMapping): Any? {
 
         val logConfig = ApiLogConfig(
-            getServiceName(joinPoint), RequestMethod.GET.name, getStringUrl(annotation.path),
+            getServiceName(joinPoint), RequestMethod.GET.name, getStringUrl(annotation.value),
             annotation.level, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
@@ -35,7 +35,7 @@ open class IncomingRequestLogAspect(
     @Around("@annotation(annotation)")
     fun postMappingLogAround(joinPoint: ProceedingJoinPoint, annotation: LoggablePostMapping): Any? {
         val logConfig = ApiLogConfig(
-            getServiceName(joinPoint), RequestMethod.POST.name, getStringUrl(annotation.path),
+            getServiceName(joinPoint), RequestMethod.POST.name, getStringUrl(annotation.value),
             annotation.level, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
@@ -46,7 +46,7 @@ open class IncomingRequestLogAspect(
     @Around("@annotation(annotation)")
     fun putMappingLogAround(joinPoint: ProceedingJoinPoint, annotation: LoggablePutMapping): Any? {
         val logConfig = ApiLogConfig(
-            getServiceName(joinPoint), RequestMethod.PUT.name, getStringUrl(annotation.path),
+            getServiceName(joinPoint), RequestMethod.PUT.name, getStringUrl(annotation.value),
             annotation.level, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
@@ -57,7 +57,7 @@ open class IncomingRequestLogAspect(
     @Around("@annotation(annotation)")
     fun deleteMappingLogAround(joinPoint: ProceedingJoinPoint, annotation: LoggableDeleteMapping): Any? {
         val logConfig = ApiLogConfig(
-            getServiceName(joinPoint), RequestMethod.DELETE.name, getStringUrl(annotation.path),
+            getServiceName(joinPoint), RequestMethod.DELETE.name, getStringUrl(annotation.value),
             annotation.level, annotation.slowThresholdMs,
             annotation.maskArgs, annotation.ignoreArgs,
             annotation.maskResultFields, annotation.ignoreResultFields
