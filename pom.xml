@@ -5,7 +5,7 @@
 
     <groupId>ir.bamap.blu</groupId>
     <artifactId>log-common</artifactId>
-    <version>2.0.2</version>
+    <version>2.0.3</version>
 
     <name>log-common</name>
     <description>
@@ -52,8 +52,8 @@
 
         <spring-boot.version>4.2.1</spring-boot.version>
 
-        <bamap-exception.version>1.1.1</bamap-exception.version>
-        <bamap-util.version>1.1.1</bamap-util.version>
+        <bamap-exception.version>1.2.0</bamap-exception.version>
+        <bamap-util.version>1.2.0</bamap-util.version>
         <bamap-log-annotation.version>1.4.3</bamap-log-annotation.version>
         <bamap-execution-context-info.version>1.1.2</bamap-execution-context-info.version>
 
